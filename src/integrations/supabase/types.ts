@@ -237,6 +237,39 @@ export type Database = {
         }
         Relationships: []
       }
+      package_sync_logs: {
+        Row: {
+          created_at: string | null
+          error_message: string | null
+          id: string
+          network_code: string
+          packages_added: number | null
+          packages_removed: number | null
+          packages_updated: number | null
+          status: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          error_message?: string | null
+          id?: string
+          network_code: string
+          packages_added?: number | null
+          packages_removed?: number | null
+          packages_updated?: number | null
+          status?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          error_message?: string | null
+          id?: string
+          network_code?: string
+          packages_added?: number | null
+          packages_removed?: number | null
+          packages_updated?: number | null
+          status?: string | null
+        }
+        Relationships: []
+      }
       packages: {
         Row: {
           base_price: number
@@ -246,10 +279,16 @@ export type Database = {
           description: string | null
           id: string
           is_active: boolean | null
+          is_official: boolean | null
+          last_synced_at: string | null
           minutes: number | null
           name: string
           network_id: string | null
+          official_price: number | null
+          package_code: string | null
+          profit_margin: number | null
           sms_count: number | null
+          source_url: string | null
           type: string
           validity_days: number | null
         }
@@ -261,10 +300,16 @@ export type Database = {
           description?: string | null
           id?: string
           is_active?: boolean | null
+          is_official?: boolean | null
+          last_synced_at?: string | null
           minutes?: number | null
           name: string
           network_id?: string | null
+          official_price?: number | null
+          package_code?: string | null
+          profit_margin?: number | null
           sms_count?: number | null
+          source_url?: string | null
           type: string
           validity_days?: number | null
         }
@@ -276,10 +321,16 @@ export type Database = {
           description?: string | null
           id?: string
           is_active?: boolean | null
+          is_official?: boolean | null
+          last_synced_at?: string | null
           minutes?: number | null
           name?: string
           network_id?: string | null
+          official_price?: number | null
+          package_code?: string | null
+          profit_margin?: number | null
           sms_count?: number | null
+          source_url?: string | null
           type?: string
           validity_days?: number | null
         }

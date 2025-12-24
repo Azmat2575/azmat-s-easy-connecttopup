@@ -13,7 +13,8 @@ import {
   Percent,
   Gift,
   BarChart3,
-  Wallet
+  Wallet,
+  Package
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -24,6 +25,7 @@ const navItems = [
   { to: '/admin/transfers', icon: Send, label: 'Transfers' },
   { to: '/admin/users', icon: Users, label: 'Users' },
   { to: '/admin/resellers', icon: UserCog, label: 'Resellers' },
+  { to: '/admin/packages', icon: Package, label: 'Packages Engine' },
   { to: '/admin/networks', icon: Percent, label: 'Networks & Profit' },
   { to: '/admin/exchange-rates', icon: TrendingUp, label: 'Exchange Rates' },
   { to: '/admin/promo-codes', icon: Gift, label: 'Promo Codes' },
