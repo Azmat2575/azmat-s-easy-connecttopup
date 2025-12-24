@@ -356,6 +356,7 @@ export default function RechargePage() {
                       description={pkg.description}
                       networkCode={network?.code || ""}
                       networkName={network?.name || ""}
+                      packageCode={pkg.package_code}
                       badge={badge?.text}
                       badgeColor={badge?.color}
                       isSelected={selectedPackage === pkg.id}

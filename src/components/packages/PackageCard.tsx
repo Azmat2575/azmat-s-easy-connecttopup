@@ -15,6 +15,7 @@ interface PackageCardProps {
   description?: string | null;
   networkCode: string;
   networkName: string;
+  packageCode?: string | null;
   badge?: string;
   badgeColor?: string;
   isSelected?: boolean;
@@ -41,6 +42,7 @@ export function PackageCard({
   description,
   networkCode,
   networkName,
+  packageCode,
   badge,
   badgeColor = "bg-orange-500",
   isSelected,
@@ -125,9 +127,17 @@ export function PackageCard({
 
         {/* Description */}
         {description && (
-          <div className="flex items-start gap-2 mb-4">
+          <div className="flex items-start gap-2 mb-3">
             <span className="text-[hsl(142,70%,40%)]">◆</span>
             <p className="text-sm text-muted-foreground line-clamp-2">{description}</p>
+          </div>
+        )}
+
+        {/* Activation Code */}
+        {packageCode && (
+          <div className="flex items-center justify-between bg-muted/50 rounded-lg px-3 py-2 mb-4">
+            <span className="text-xs text-muted-foreground">Dial to Subscribe:</span>
+            <code className="text-sm font-bold text-primary">{packageCode}</code>
           </div>
         )}
 
