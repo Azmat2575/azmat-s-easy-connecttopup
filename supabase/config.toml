@@ -1,1 +1,13 @@
 project_id = "mekqdcqjtmelgmihnivi"
+
+[functions.sync-packages]
+verify_jwt = false
+
+[functions.process-recharge]
+verify_jwt = true
+
+[functions.process-payment]
+verify_jwt = true
+
+[functions.confirm-payment]
+verify_jwt = true
