@@ -3,9 +3,15 @@ import {
   Smartphone, 
   Gift, 
   HandHeart, 
-  Globe, 
   Receipt, 
   Send,
+  QrCode,
+  Shield,
+  Heart,
+  Ticket,
+  GraduationCap,
+  PiggyBank,
+  Banknote,
   ArrowRight
 } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -21,24 +27,17 @@ const services = [
     popular: true
   },
   {
-    icon: Gift,
-    title: "Gift Cards",
-    description: "Send digital gift cards worldwide",
-    href: "/gift-cards",
-    gradient: "from-purple-500 to-pink-500"
+    icon: QrCode,
+    title: "QR Payments",
+    description: "Scan & pay at any shop",
+    href: "/qr-pay",
+    gradient: "from-violet-500 to-purple-600"
   },
   {
-    icon: HandHeart,
-    title: "Request Top-up",
-    description: "Ask friends & family for recharge",
-    href: "/request",
-    gradient: "from-teal-500 to-cyan-500"
-  },
-  {
-    icon: Globe,
-    title: "International",
-    description: "Recharge 150+ countries",
-    href: "/recharge",
+    icon: Send,
+    title: "Money Transfer",
+    description: "Send money to Pakistan",
+    href: "/transfer",
     gradient: "from-blue-500 to-indigo-500"
   },
   {
@@ -49,11 +48,60 @@ const services = [
     gradient: "from-orange-500 to-red-500"
   },
   {
-    icon: Send,
-    title: "Money Transfer",
-    description: "Send money to Pakistan",
-    href: "/transfer",
+    icon: Gift,
+    title: "Gift Cards",
+    description: "Send digital gift cards",
+    href: "/gift-cards",
+    gradient: "from-pink-500 to-rose-500"
+  },
+  {
+    icon: PiggyBank,
+    title: "Savings",
+    description: "Earn daily profit on savings",
+    href: "/savings",
+    gradient: "from-teal-500 to-cyan-500"
+  },
+  {
+    icon: Banknote,
+    title: "Micro Loans",
+    description: "Quick cash when you need",
+    href: "/loans",
     gradient: "from-amber-500 to-yellow-500"
+  },
+  {
+    icon: Shield,
+    title: "Insurance",
+    description: "Protect what matters most",
+    href: "/insurance",
+    gradient: "from-emerald-500 to-green-600"
+  },
+  {
+    icon: Heart,
+    title: "Donations",
+    description: "Zakat, Sadaqah & charity",
+    href: "/donations",
+    gradient: "from-red-500 to-pink-500"
+  },
+  {
+    icon: Ticket,
+    title: "Tickets",
+    description: "Bus, movies & events",
+    href: "/tickets",
+    gradient: "from-indigo-500 to-blue-500"
+  },
+  {
+    icon: GraduationCap,
+    title: "Education Fees",
+    description: "School & university fees",
+    href: "/education",
+    gradient: "from-purple-500 to-violet-500"
+  },
+  {
+    icon: HandHeart,
+    title: "Request Top-up",
+    description: "Ask friends for recharge",
+    href: "/request",
+    gradient: "from-cyan-500 to-teal-500"
   }
 ];
 
