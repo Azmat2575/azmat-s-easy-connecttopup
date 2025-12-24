@@ -12,12 +12,13 @@ import AuthPage from "./pages/AuthPage";
 import DashboardPage from "./pages/DashboardPage";
 import NotFound from "./pages/NotFound";
 import AdminLayout from "./pages/admin/AdminLayout";
+import ResellerLayout from "./pages/reseller/ResellerLayout";
 
 const queryClient = new QueryClient();
 
 // Protected route wrapper
-const ProtectedRoute = ({ children, requireAdmin = false }: { children: React.ReactNode; requireAdmin?: boolean }) => {
-  const { user, isAdmin, loading } = useAuth();
+const ProtectedRoute = ({ children, requireAdmin = false, requireReseller = false }: { children: React.ReactNode; requireAdmin?: boolean; requireReseller?: boolean }) => {
+  const { user, isAdmin, isReseller, loading } = useAuth();
   
   if (loading) {
     return (
@@ -32,6 +33,10 @@ const ProtectedRoute = ({ children, requireAdmin = false }: { children: React.Re
   }
   
   if (requireAdmin && !isAdmin) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  if (requireReseller && !isReseller) {
     return <Navigate to="/dashboard" replace />;
   }
   
@@ -68,6 +73,14 @@ const AppRoutes = () => {
         element={
           <ProtectedRoute requireAdmin>
             <AdminLayout />
+          </ProtectedRoute>
+        } 
+      />
+      <Route 
+        path="/reseller/*" 
+        element={
+          <ProtectedRoute requireReseller>
+            <ResellerLayout />
           </ProtectedRoute>
         } 
       />
