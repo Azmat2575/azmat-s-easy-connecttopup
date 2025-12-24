@@ -14,7 +14,10 @@ import {
   Gift,
   BarChart3,
   Wallet,
-  Package
+  Package,
+  Banknote,
+  FileCheck,
+  Zap
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -23,6 +26,9 @@ const navItems = [
   { to: '/admin/transactions', icon: CreditCard, label: 'Transactions' },
   { to: '/admin/recharges', icon: Smartphone, label: 'Recharges' },
   { to: '/admin/transfers', icon: Send, label: 'Transfers' },
+  { to: '/admin/bills', icon: Zap, label: 'Bill Payments' },
+  { to: '/admin/loans', icon: Banknote, label: 'Loans' },
+  { to: '/admin/kyc', icon: FileCheck, label: 'KYC Verification' },
   { to: '/admin/users', icon: Users, label: 'Users' },
   { to: '/admin/resellers', icon: UserCog, label: 'Resellers' },
   { to: '/admin/packages', icon: Package, label: 'Packages Engine' },
