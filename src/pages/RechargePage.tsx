@@ -438,6 +438,12 @@ export default function RechargePage() {
                 <p className="text-2xl font-bold text-[hsl(142,70%,40%)] mt-2">
                   Rs. {calculatePrice(selectedPkg.base_price, selectedPkg.profit_margin || 5).toFixed(0)}
                 </p>
+                {selectedPkg.package_code && (
+                  <div className="mt-3 flex items-center justify-between bg-background rounded-lg px-3 py-2">
+                    <span className="text-xs text-muted-foreground">Dial to Subscribe:</span>
+                    <code className="text-sm font-bold text-primary">{selectedPkg.package_code}</code>
+                  </div>
+                )}
               </div>
 
               <div className="space-y-2">
