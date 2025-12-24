@@ -10,6 +10,10 @@ import TransferPage from "./pages/TransferPage";
 import HistoryPage from "./pages/HistoryPage";
 import AuthPage from "./pages/AuthPage";
 import DashboardPage from "./pages/DashboardPage";
+import BillsPage from "./pages/BillsPage";
+import LoansPage from "./pages/LoansPage";
+import SavingsPage from "./pages/SavingsPage";
+import EarnPage from "./pages/EarnPage";
 import NotFound from "./pages/NotFound";
 import AdminLayout from "./pages/admin/AdminLayout";
 import ResellerLayout from "./pages/reseller/ResellerLayout";
@@ -52,6 +56,10 @@ const AppRoutes = () => {
       <Route path="/auth" element={user ? <Navigate to="/dashboard" replace /> : <AuthPage />} />
       <Route path="/recharge" element={<RechargePage />} />
       <Route path="/transfer" element={<TransferPage />} />
+      <Route path="/bills" element={<BillsPage />} />
+      <Route path="/loans" element={<LoansPage />} />
+      <Route path="/savings" element={<SavingsPage />} />
+      <Route path="/earn" element={<EarnPage />} />
       <Route 
         path="/history" 
         element={

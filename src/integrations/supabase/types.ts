@@ -71,6 +71,128 @@ export type Database = {
         }
         Relationships: []
       }
+      bill_categories: {
+        Row: {
+          code: string
+          created_at: string | null
+          icon: string | null
+          id: string
+          is_active: boolean | null
+          name: string
+        }
+        Insert: {
+          code: string
+          created_at?: string | null
+          icon?: string | null
+          id?: string
+          is_active?: boolean | null
+          name: string
+        }
+        Update: {
+          code?: string
+          created_at?: string | null
+          icon?: string | null
+          id?: string
+          is_active?: boolean | null
+          name?: string
+        }
+        Relationships: []
+      }
+      bill_payments: {
+        Row: {
+          amount: number
+          api_response: Json | null
+          consumer_name: string | null
+          consumer_number: string
+          created_at: string | null
+          fee: number | null
+          id: string
+          provider_id: string | null
+          status: string | null
+          transaction_id: string | null
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          api_response?: Json | null
+          consumer_name?: string | null
+          consumer_number: string
+          created_at?: string | null
+          fee?: number | null
+          id?: string
+          provider_id?: string | null
+          status?: string | null
+          transaction_id?: string | null
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          api_response?: Json | null
+          consumer_name?: string | null
+          consumer_number?: string
+          created_at?: string | null
+          fee?: number | null
+          id?: string
+          provider_id?: string | null
+          status?: string | null
+          transaction_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bill_payments_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "bill_providers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bill_payments_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "transactions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bill_providers: {
+        Row: {
+          category_id: string | null
+          code: string
+          created_at: string | null
+          id: string
+          is_active: boolean | null
+          logo_url: string | null
+          name: string
+        }
+        Insert: {
+          category_id?: string | null
+          code: string
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          logo_url?: string | null
+          name: string
+        }
+        Update: {
+          category_id?: string | null
+          code?: string
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          logo_url?: string | null
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bill_providers_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "bill_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       cashback_rules: {
         Row: {
           applicable_to: string | null
@@ -104,6 +226,30 @@ export type Database = {
           max_cashback?: number | null
           min_transaction?: number | null
           name?: string
+        }
+        Relationships: []
+      }
+      daily_rewards: {
+        Row: {
+          amount: number
+          claimed_at: string | null
+          id: string
+          reward_type: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          claimed_at?: string | null
+          id?: string
+          reward_type: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          claimed_at?: string | null
+          id?: string
+          reward_type?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -180,6 +326,78 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      kyc_documents: {
+        Row: {
+          created_at: string | null
+          document_type: string
+          document_url: string | null
+          id: string
+          rejection_reason: string | null
+          status: string | null
+          user_id: string
+          verified_at: string | null
+          verified_by: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          document_type: string
+          document_url?: string | null
+          id?: string
+          rejection_reason?: string | null
+          status?: string | null
+          user_id: string
+          verified_at?: string | null
+          verified_by?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          document_type?: string
+          document_url?: string | null
+          id?: string
+          rejection_reason?: string | null
+          status?: string | null
+          user_id?: string
+          verified_at?: string | null
+          verified_by?: string | null
+        }
+        Relationships: []
+      }
+      loan_types: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          id: string
+          interest_rate: number
+          is_active: boolean | null
+          max_amount: number
+          min_amount: number
+          name: string
+          tenure_days: number
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          interest_rate: number
+          is_active?: boolean | null
+          max_amount: number
+          min_amount: number
+          name: string
+          tenure_days: number
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          interest_rate?: number
+          is_active?: boolean | null
+          max_amount?: number
+          min_amount?: number
+          name?: string
+          tenure_days?: number
+        }
+        Relationships: []
       }
       money_transfers: {
         Row: {
@@ -433,6 +651,8 @@ export type Database = {
           kyc_status: string | null
           language: string | null
           phone: string | null
+          referral_code: string | null
+          referred_by: string | null
           updated_at: string | null
         }
         Insert: {
@@ -445,6 +665,8 @@ export type Database = {
           kyc_status?: string | null
           language?: string | null
           phone?: string | null
+          referral_code?: string | null
+          referred_by?: string | null
           updated_at?: string | null
         }
         Update: {
@@ -457,6 +679,8 @@ export type Database = {
           kyc_status?: string | null
           language?: string | null
           phone?: string | null
+          referral_code?: string | null
+          referred_by?: string | null
           updated_at?: string | null
         }
         Relationships: []
@@ -569,6 +793,36 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      referrals: {
+        Row: {
+          bonus_amount: number | null
+          completed_at: string | null
+          created_at: string | null
+          id: string
+          referred_id: string
+          referrer_id: string
+          status: string | null
+        }
+        Insert: {
+          bonus_amount?: number | null
+          completed_at?: string | null
+          created_at?: string | null
+          id?: string
+          referred_id: string
+          referrer_id: string
+          status?: string | null
+        }
+        Update: {
+          bonus_amount?: number | null
+          completed_at?: string | null
+          created_at?: string | null
+          id?: string
+          referred_id?: string
+          referrer_id?: string
+          status?: string | null
+        }
+        Relationships: []
       }
       reseller_commissions: {
         Row: {
@@ -708,6 +962,77 @@ export type Database = {
           },
         ]
       }
+      savings_pockets: {
+        Row: {
+          created_at: string | null
+          current_amount: number | null
+          daily_profit_rate: number | null
+          id: string
+          is_active: boolean | null
+          name: string
+          target_amount: number | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          current_amount?: number | null
+          daily_profit_rate?: number | null
+          id?: string
+          is_active?: boolean | null
+          name: string
+          target_amount?: number | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          current_amount?: number | null
+          daily_profit_rate?: number | null
+          id?: string
+          is_active?: boolean | null
+          name?: string
+          target_amount?: number | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      savings_transactions: {
+        Row: {
+          amount: number
+          balance_after: number
+          created_at: string | null
+          id: string
+          pocket_id: string
+          type: string
+        }
+        Insert: {
+          amount: number
+          balance_after: number
+          created_at?: string | null
+          id?: string
+          pocket_id: string
+          type: string
+        }
+        Update: {
+          amount?: number
+          balance_after?: number
+          created_at?: string | null
+          id?: string
+          pocket_id?: string
+          type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "savings_transactions_pocket_id_fkey"
+            columns: ["pocket_id"]
+            isOneToOne: false
+            referencedRelation: "savings_pockets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       transactions: {
         Row: {
           amount: number
@@ -752,6 +1077,68 @@ export type Database = {
           user_id?: string | null
         }
         Relationships: []
+      }
+      user_loans: {
+        Row: {
+          amount: number
+          applied_at: string | null
+          approved_at: string | null
+          approved_by: string | null
+          disbursed_at: string | null
+          due_date: string | null
+          id: string
+          interest_amount: number | null
+          loan_type_id: string | null
+          rejection_reason: string | null
+          repaid_at: string | null
+          status: string | null
+          tenure_days: number
+          total_payable: number
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          applied_at?: string | null
+          approved_at?: string | null
+          approved_by?: string | null
+          disbursed_at?: string | null
+          due_date?: string | null
+          id?: string
+          interest_amount?: number | null
+          loan_type_id?: string | null
+          rejection_reason?: string | null
+          repaid_at?: string | null
+          status?: string | null
+          tenure_days: number
+          total_payable: number
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          applied_at?: string | null
+          approved_at?: string | null
+          approved_by?: string | null
+          disbursed_at?: string | null
+          due_date?: string | null
+          id?: string
+          interest_amount?: number | null
+          loan_type_id?: string | null
+          rejection_reason?: string | null
+          repaid_at?: string | null
+          status?: string | null
+          tenure_days?: number
+          total_payable?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_loans_loan_type_id_fkey"
+            columns: ["loan_type_id"]
+            isOneToOne: false
+            referencedRelation: "loan_types"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_roles: {
         Row: {
