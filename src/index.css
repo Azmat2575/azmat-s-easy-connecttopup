@@ -53,7 +53,13 @@
     --zong-green: 142 70% 40%;
     --telenor-blue: 210 100% 45%;
     --ufone-orange: 25 95% 53%;
-
+    --rox-purple: 280 80% 50%;
+    --onic-teal: 180 70% 45%;
+    
+    /* Package Page Theme */
+    --package-header: 142 70% 40%;
+    --package-header-foreground: 0 0% 100%;
+    --package-accent: 142 70% 45%;
     /* Borders */
     --border: 214 32% 91%;
     --input: 214 32% 91%;
@@ -259,4 +265,14 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
