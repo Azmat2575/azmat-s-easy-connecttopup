@@ -4,10 +4,10 @@ import {
   Smartphone, 
   Send, 
   History, 
-  QrCode, 
   Receipt, 
-  Users,
-  Wifi,
+  Landmark,
+  PiggyBank,
+  Gift,
   Zap
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -15,12 +15,12 @@ import { cn } from "@/lib/utils";
 const actions = [
   { icon: Smartphone, label: "Recharge", href: "/recharge", color: "bg-primary/10 text-primary" },
   { icon: Send, label: "Transfer", href: "/transfer", color: "bg-success/10 text-success" },
-  { icon: History, label: "History", href: "/history", color: "bg-accent/10 text-accent" },
-  { icon: QrCode, label: "Scan & Pay", href: "#", color: "bg-warning/10 text-warning" },
-  { icon: Wifi, label: "Internet", href: "#", color: "bg-network-telenor/10 text-network-telenor" },
-  { icon: Zap, label: "Electricity", href: "#", color: "bg-network-ufone/10 text-network-ufone" },
-  { icon: Receipt, label: "Bills", href: "#", color: "bg-muted text-muted-foreground" },
-  { icon: Users, label: "Referrals", href: "#", color: "bg-primary/10 text-primary" },
+  { icon: Receipt, label: "Bills", href: "/bills", color: "bg-accent/10 text-accent" },
+  { icon: Landmark, label: "Loans", href: "/loans", color: "bg-warning/10 text-warning" },
+  { icon: PiggyBank, label: "Savings", href: "/savings", color: "bg-network-telenor/10 text-network-telenor" },
+  { icon: Gift, label: "Earn", href: "/earn", color: "bg-network-jazz/10 text-network-jazz" },
+  { icon: History, label: "History", href: "/history", color: "bg-muted text-muted-foreground" },
+  { icon: Zap, label: "Electricity", href: "/bills", color: "bg-network-ufone/10 text-network-ufone" },
 ];
 
 export function QuickActions() {

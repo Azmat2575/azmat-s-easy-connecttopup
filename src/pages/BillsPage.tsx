@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -95,7 +96,7 @@ const BillsPage = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
-      <main className="flex-1 py-8">
+      <main className="flex-1 py-8 pb-24 lg:pb-8">
         <div className="container max-w-6xl mx-auto px-4">
           {/* Hero Section */}
           <div className="text-center mb-10">
@@ -259,6 +260,7 @@ const BillsPage = () => {
         </div>
       </main>
       <Footer />
+      <MobileBottomNav />
     </div>
   );
 };
