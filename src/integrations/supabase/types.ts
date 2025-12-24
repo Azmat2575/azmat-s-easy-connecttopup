@@ -35,6 +35,42 @@ export type Database = {
         }
         Relationships: []
       }
+      api_providers: {
+        Row: {
+          api_base_url: string | null
+          code: string
+          created_at: string | null
+          id: string
+          is_active: boolean | null
+          name: string
+          priority: number | null
+          settings: Json | null
+          updated_at: string | null
+        }
+        Insert: {
+          api_base_url?: string | null
+          code: string
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          name: string
+          priority?: number | null
+          settings?: Json | null
+          updated_at?: string | null
+        }
+        Update: {
+          api_base_url?: string | null
+          code?: string
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          name?: string
+          priority?: number | null
+          settings?: Json | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       cashback_rules: {
         Row: {
           applicable_to: string | null
@@ -344,6 +380,48 @@ export type Database = {
           },
         ]
       }
+      payment_transactions: {
+        Row: {
+          amount: number
+          created_at: string | null
+          currency: string | null
+          fee: number | null
+          gateway_reference: string | null
+          gateway_response: Json | null
+          id: string
+          payment_method: string
+          payment_status: string | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string | null
+          currency?: string | null
+          fee?: number | null
+          gateway_reference?: string | null
+          gateway_response?: Json | null
+          id?: string
+          payment_method: string
+          payment_status?: string | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string | null
+          currency?: string | null
+          fee?: number | null
+          gateway_reference?: string | null
+          gateway_response?: Json | null
+          id?: string
+          payment_method?: string
+          payment_status?: string | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -485,6 +563,57 @@ export type Database = {
           },
           {
             foreignKeyName: "recharges_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "transactions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reseller_commissions: {
+        Row: {
+          commission_amount: number
+          commission_percentage: number
+          created_at: string | null
+          id: string
+          paid_at: string | null
+          reseller_id: string | null
+          status: string | null
+          transaction_id: string | null
+          transaction_type: string
+        }
+        Insert: {
+          commission_amount: number
+          commission_percentage: number
+          created_at?: string | null
+          id?: string
+          paid_at?: string | null
+          reseller_id?: string | null
+          status?: string | null
+          transaction_id?: string | null
+          transaction_type: string
+        }
+        Update: {
+          commission_amount?: number
+          commission_percentage?: number
+          created_at?: string | null
+          id?: string
+          paid_at?: string | null
+          reseller_id?: string | null
+          status?: string | null
+          transaction_id?: string | null
+          transaction_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reseller_commissions_reseller_id_fkey"
+            columns: ["reseller_id"]
+            isOneToOne: false
+            referencedRelation: "reseller_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reseller_commissions_transaction_id_fkey"
             columns: ["transaction_id"]
             isOneToOne: false
             referencedRelation: "transactions"
