@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PackageFilters, type PackageFilterState } from "@/components/packages/PackageFilters";
 import { 
   ArrowRight, 
@@ -244,29 +245,37 @@ export default function RechargePage() {
             </p>
           </div>
 
-          {/* Network Stats Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-            {networkStats?.map((network) => (
-              <Card 
-                key={network.id}
-                className={cn(
-                  "p-4 cursor-pointer transition-all hover:shadow-lg border-2",
-                  selectedNetwork === network.id ? "border-primary" : "border-transparent"
-                )}
-                onClick={() => setSelectedNetwork(selectedNetwork === network.id ? null : network.id)}
+          {/* Network Filter Tabs */}
+          <Tabs 
+            value={selectedNetwork || "all"} 
+            onValueChange={(val) => setSelectedNetwork(val === "all" ? null : val)}
+            className="mb-6"
+          >
+            <TabsList className="w-full flex flex-wrap h-auto gap-2 bg-muted/50 p-2">
+              <TabsTrigger 
+                value="all" 
+                className="flex-1 min-w-[80px] data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
               >
-                <div className="flex items-center gap-3">
-                  <div className={cn("w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold", networkColors[network.code])}>
-                    {network.name.charAt(0)}
-                  </div>
-                  <div>
-                    <p className="font-semibold">{network.name}</p>
-                    <p className="text-sm text-muted-foreground">{network.count} packages</p>
-                  </div>
-                </div>
-              </Card>
-            ))}
-          </div>
+                All Networks
+                <Badge variant="secondary" className="ml-2 text-xs">
+                  {totalPackages}
+                </Badge>
+              </TabsTrigger>
+              {networkStats?.map((network) => (
+                <TabsTrigger 
+                  key={network.id} 
+                  value={network.id}
+                  className="flex-1 min-w-[80px] data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+                >
+                  <div className={cn("w-4 h-4 rounded-full mr-2", networkColors[network.code])} />
+                  {network.name}
+                  <Badge variant="secondary" className="ml-2 text-xs">
+                    {network.count}
+                  </Badge>
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
 
           <div className="grid gap-8 lg:grid-cols-3">
             {/* Left Column - Phone Input & Selection */}
