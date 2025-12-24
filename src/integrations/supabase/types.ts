@@ -229,6 +229,39 @@ export type Database = {
         }
         Relationships: []
       }
+      countries: {
+        Row: {
+          code: string
+          created_at: string | null
+          dial_code: string
+          flag_emoji: string | null
+          id: string
+          is_active: boolean | null
+          name: string
+          region: string | null
+        }
+        Insert: {
+          code: string
+          created_at?: string | null
+          dial_code: string
+          flag_emoji?: string | null
+          id?: string
+          is_active?: boolean | null
+          name: string
+          region?: string | null
+        }
+        Update: {
+          code?: string
+          created_at?: string | null
+          dial_code?: string
+          flag_emoji?: string | null
+          id?: string
+          is_active?: boolean | null
+          name?: string
+          region?: string | null
+        }
+        Relationships: []
+      }
       daily_rewards: {
         Row: {
           amount: number
@@ -323,6 +356,83 @@ export type Database = {
             columns: ["transaction_id"]
             isOneToOne: false
             referencedRelation: "transactions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gift_card_categories: {
+        Row: {
+          code: string
+          created_at: string | null
+          icon: string | null
+          id: string
+          is_active: boolean | null
+          name: string
+        }
+        Insert: {
+          code: string
+          created_at?: string | null
+          icon?: string | null
+          id?: string
+          is_active?: boolean | null
+          name: string
+        }
+        Update: {
+          code?: string
+          created_at?: string | null
+          icon?: string | null
+          id?: string
+          is_active?: boolean | null
+          name?: string
+        }
+        Relationships: []
+      }
+      gift_cards: {
+        Row: {
+          category_id: string | null
+          created_at: string | null
+          description: string | null
+          discount_percentage: number | null
+          fixed_amounts: Json | null
+          id: string
+          image_url: string | null
+          is_active: boolean | null
+          max_amount: number | null
+          min_amount: number | null
+          name: string
+        }
+        Insert: {
+          category_id?: string | null
+          created_at?: string | null
+          description?: string | null
+          discount_percentage?: number | null
+          fixed_amounts?: Json | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean | null
+          max_amount?: number | null
+          min_amount?: number | null
+          name: string
+        }
+        Update: {
+          category_id?: string | null
+          created_at?: string | null
+          description?: string | null
+          discount_percentage?: number | null
+          fixed_amounts?: Json | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean | null
+          max_amount?: number | null
+          min_amount?: number | null
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gift_cards_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "gift_card_categories"
             referencedColumns: ["id"]
           },
         ]
@@ -464,6 +574,7 @@ export type Database = {
       networks: {
         Row: {
           code: string
+          country_id: string | null
           created_at: string | null
           id: string
           is_active: boolean | null
@@ -473,6 +584,7 @@ export type Database = {
         }
         Insert: {
           code: string
+          country_id?: string | null
           created_at?: string | null
           id?: string
           is_active?: boolean | null
@@ -482,6 +594,7 @@ export type Database = {
         }
         Update: {
           code?: string
+          country_id?: string | null
           created_at?: string | null
           id?: string
           is_active?: boolean | null
@@ -489,7 +602,15 @@ export type Database = {
           name?: string
           profit_percentage?: number | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "networks_country_id_fkey"
+            columns: ["country_id"]
+            isOneToOne: false
+            referencedRelation: "countries"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       package_sync_logs: {
         Row: {
@@ -1029,6 +1150,62 @@ export type Database = {
             columns: ["pocket_id"]
             isOneToOne: false
             referencedRelation: "savings_pockets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      topup_requests: {
+        Row: {
+          amount: number
+          created_at: string | null
+          expires_at: string | null
+          fulfilled_at: string | null
+          fulfilled_by: string | null
+          id: string
+          message: string | null
+          network_id: string | null
+          recipient_email: string | null
+          recipient_phone: string | null
+          requester_name: string | null
+          requester_phone: string
+          status: string | null
+        }
+        Insert: {
+          amount: number
+          created_at?: string | null
+          expires_at?: string | null
+          fulfilled_at?: string | null
+          fulfilled_by?: string | null
+          id?: string
+          message?: string | null
+          network_id?: string | null
+          recipient_email?: string | null
+          recipient_phone?: string | null
+          requester_name?: string | null
+          requester_phone: string
+          status?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string | null
+          expires_at?: string | null
+          fulfilled_at?: string | null
+          fulfilled_by?: string | null
+          id?: string
+          message?: string | null
+          network_id?: string | null
+          recipient_email?: string | null
+          recipient_phone?: string | null
+          requester_name?: string | null
+          requester_phone?: string
+          status?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "topup_requests_network_id_fkey"
+            columns: ["network_id"]
+            isOneToOne: false
+            referencedRelation: "networks"
             referencedColumns: ["id"]
           },
         ]
