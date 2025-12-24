@@ -7,7 +7,8 @@ import { NetworkSelector } from "@/components/packages/NetworkSelector";
 import { PackageCard } from "@/components/packages/PackageCard";
 import { FilterDropdowns } from "@/components/packages/FilterDropdowns";
 import { CreatePackagePromo } from "@/components/packages/CreatePackagePromo";
-import { 
+import { RecentPackages } from "@/components/packages/RecentPackages";
+import {
   ArrowLeft, 
   Search, 
   Loader2,
@@ -396,6 +397,7 @@ export default function RechargePage() {
                   </p>
                 </div>
                 <Button 
+                  onClick={() => setActiveTab("all")}
                   className="bg-[hsl(142,70%,40%)] hover:bg-[hsl(142,70%,35%)] rounded-full shrink-0"
                 >
                   Try Now
@@ -405,23 +407,12 @@ export default function RechargePage() {
 
             <h2 className="text-lg font-bold mb-4">Recent Packages</h2>
             
-            {user ? (
-              <div className="text-center py-12 text-muted-foreground">
-                <History className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                <p>No recent packages yet</p>
-                <p className="text-sm">Your purchased packages will appear here</p>
-              </div>
-            ) : (
-              <div className="text-center py-12 text-muted-foreground">
-                <p>Please login to see your recent packages</p>
-                <Button 
-                  onClick={() => navigate("/auth")}
-                  className="mt-4 bg-[hsl(142,70%,40%)] hover:bg-[hsl(142,70%,35%)]"
-                >
-                  Login
-                </Button>
-              </div>
-            )}
+            <RecentPackages 
+              onBuyAgain={(packageId, phoneNumber) => {
+                setPhoneNumber(phoneNumber);
+                handleSelectPackage(packageId);
+              }}
+            />
           </div>
         )}
       </main>
