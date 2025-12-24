@@ -33,7 +33,7 @@ export const useAdminUsers = () => {
         .order('created_at', { ascending: false });
       
       if (error) throw error;
-      return data;
+      return profiles;
     },
     enabled: isAdmin
   });
