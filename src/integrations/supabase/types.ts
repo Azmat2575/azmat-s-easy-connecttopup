@@ -478,6 +478,7 @@ export type Database = {
           parent_reseller_id: string | null
           total_commission: number | null
           total_sales: number | null
+          updated_at: string | null
           user_id: string | null
           white_label_domain: string | null
           white_label_enabled: boolean | null
@@ -491,6 +492,7 @@ export type Database = {
           parent_reseller_id?: string | null
           total_commission?: number | null
           total_sales?: number | null
+          updated_at?: string | null
           user_id?: string | null
           white_label_domain?: string | null
           white_label_enabled?: boolean | null
@@ -504,6 +506,7 @@ export type Database = {
           parent_reseller_id?: string | null
           total_commission?: number | null
           total_sales?: number | null
+          updated_at?: string | null
           user_id?: string | null
           white_label_domain?: string | null
           white_label_enabled?: boolean | null
