@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
@@ -270,10 +271,12 @@ export function PackagesSection() {
         </Tabs>
 
         <div className="text-center mt-8">
-          <Button variant="link" className="text-primary">
-            View All Packages
-            <ArrowRight className="h-4 w-4 ml-2" />
-          </Button>
+          <Link to="/recharge">
+            <Button variant="link" className="text-primary">
+              View All Packages
+              <ArrowRight className="h-4 w-4 ml-2" />
+            </Button>
+          </Link>
         </div>
       </div>
     </section>
