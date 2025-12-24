@@ -1,8 +1,16 @@
 import React from 'react';
-import { Outlet, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import AdminSidebar from '@/components/admin/AdminSidebar';
 import { Loader2 } from 'lucide-react';
+import AdminDashboard from './AdminDashboard';
+import AdminTransactions from './AdminTransactions';
+import AdminUsers from './AdminUsers';
+import AdminResellers from './AdminResellers';
+import AdminNetworks from './AdminNetworks';
+import AdminExchangeRates from './AdminExchangeRates';
+import AdminAnalytics from './AdminAnalytics';
+import AdminPackages from './AdminPackages';
 
 const AdminLayout = () => {
   const { user, isAdmin, loading } = useAuth();
@@ -34,7 +42,16 @@ const AdminLayout = () => {
     <div className="min-h-screen bg-background flex">
       <AdminSidebar />
       <main className="flex-1 p-6 overflow-auto">
-        <Outlet />
+        <Routes>
+          <Route index element={<AdminDashboard />} />
+          <Route path="transactions" element={<AdminTransactions />} />
+          <Route path="users" element={<AdminUsers />} />
+          <Route path="resellers" element={<AdminResellers />} />
+          <Route path="packages" element={<AdminPackages />} />
+          <Route path="networks" element={<AdminNetworks />} />
+          <Route path="exchange-rates" element={<AdminExchangeRates />} />
+          <Route path="analytics" element={<AdminAnalytics />} />
+        </Routes>
       </main>
     </div>
   );
