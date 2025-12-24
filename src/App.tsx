@@ -14,6 +14,8 @@ import BillsPage from "./pages/BillsPage";
 import LoansPage from "./pages/LoansPage";
 import SavingsPage from "./pages/SavingsPage";
 import EarnPage from "./pages/EarnPage";
+import GiftCardsPage from "./pages/GiftCardsPage";
+import RequestTopupPage from "./pages/RequestTopupPage";
 import NotFound from "./pages/NotFound";
 import AdminLayout from "./pages/admin/AdminLayout";
 import ResellerLayout from "./pages/reseller/ResellerLayout";
@@ -60,6 +62,8 @@ const AppRoutes = () => {
       <Route path="/loans" element={<LoansPage />} />
       <Route path="/savings" element={<SavingsPage />} />
       <Route path="/earn" element={<EarnPage />} />
+      <Route path="/gift-cards" element={<GiftCardsPage />} />
+      <Route path="/request" element={<RequestTopupPage />} />
       <Route 
         path="/history" 
         element={

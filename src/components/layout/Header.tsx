@@ -13,18 +13,19 @@ import {
   Receipt,
   Landmark,
   PiggyBank,
-  Gift
+  Gift,
+  HandHeart,
+  HelpCircle
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
 
 const navLinks = [
-  { href: "/recharge", label: "Recharge", icon: Smartphone },
+  { href: "/recharge", label: "Send Top-up", icon: Smartphone },
+  { href: "/gift-cards", label: "Gift Cards", icon: Gift },
+  { href: "/request", label: "Request", icon: HandHeart },
   { href: "/transfer", label: "Transfer", icon: Send },
   { href: "/bills", label: "Bills", icon: Receipt },
-  { href: "/loans", label: "Loans", icon: Landmark },
-  { href: "/savings", label: "Savings", icon: PiggyBank },
-  { href: "/earn", label: "Earn", icon: Gift },
 ];
 
 export function Header() {
