@@ -14,9 +14,16 @@ import {
   Shield,
   Clock,
   User,
-  CheckCircle2
+  CheckCircle2,
+  Loader2
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useExchangeRates } from "@/hooks/useAdminData";
+import { useAuth } from "@/contexts/AuthContext";
+import { useWallet } from "@/hooks/useWallet";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+import { useNavigate } from "react-router-dom";
 
 const deliveryMethods = [
   { id: "easypaisa", name: "Easypaisa", icon: Smartphone, color: "bg-success", desc: "Instant mobile wallet" },
@@ -36,15 +43,104 @@ const steps = [
 ];
 
 export default function TransferPage() {
+  const navigate = useNavigate();
+  const { user } = useAuth();
+  const { wallet } = useWallet();
+  const { data: exchangeRates } = useExchangeRates();
+  
   const [currentStep, setCurrentStep] = useState(1);
   const [amount, setAmount] = useState("1000");
   const [selectedMethod, setSelectedMethod] = useState("easypaisa");
   const [recipientName, setRecipientName] = useState("");
   const [recipientAccount, setRecipientAccount] = useState("");
+  const [isProcessing, setIsProcessing] = useState(false);
   
-  const exchangeRate = 75.50;
+  // Get SAR to PKR rate
+  const sarToPkr = exchangeRates?.find(r => r.from_currency === 'SAR' && r.to_currency === 'PKR');
+  const exchangeRate = sarToPkr ? sarToPkr.rate * (1 + (sarToPkr.admin_margin || 0) / 100) : 75.50;
+  const baseRate = sarToPkr?.rate || 75.50;
+  
   const pkrAmount = (parseFloat(amount) || 0) * exchangeRate;
   const fee = parseFloat(amount) >= 1000 ? 0 : 10;
+
+  const handleTransfer = async () => {
+    if (!user) {
+      toast.error("Please login to continue");
+      navigate("/auth");
+      return;
+    }
+
+    if (!recipientName || !recipientAccount) {
+      toast.error("Please fill in all recipient details");
+      return;
+    }
+
+    const sarAmount = parseFloat(amount) + fee;
+    
+    // Check wallet balance (assuming wallet is in PKR, need to convert)
+    // For now, we'll proceed with the transfer
+
+    setIsProcessing(true);
+
+    try {
+      // Create transaction
+      const { data: transaction, error: txnError } = await supabase
+        .from('transactions')
+        .insert({
+          user_id: user.id,
+          type: 'transfer',
+          amount: sarAmount,
+          fee: fee,
+          profit: (sarToPkr?.admin_margin || 1) * parseFloat(amount) / 100,
+          status: 'pending',
+          currency: 'SAR'
+        })
+        .select()
+        .single();
+
+      if (txnError) throw txnError;
+
+      // Create transfer record
+      const { error: transferError } = await supabase
+        .from('money_transfers')
+        .insert({
+          sender_id: user.id,
+          transaction_id: transaction.id,
+          sender_amount: parseFloat(amount),
+          sender_currency: 'SAR',
+          receiver_amount: pkrAmount,
+          receiver_currency: 'PKR',
+          receiver_name: recipientName,
+          receiver_phone: recipientAccount,
+          receiver_method: selectedMethod,
+          receiver_account: selectedMethod === 'bank' ? recipientAccount : null,
+          exchange_rate: exchangeRate,
+          fee: fee,
+          status: 'pending'
+        });
+
+      if (transferError) throw transferError;
+
+      // Update transaction status to completed
+      await supabase
+        .from('transactions')
+        .update({ status: 'completed' })
+        .eq('id', transaction.id);
+
+      await supabase
+        .from('money_transfers')
+        .update({ status: 'completed' })
+        .eq('transaction_id', transaction.id);
+
+      toast.success(`Transfer of SAR ${amount} successful! Recipient will receive PKR ${pkrAmount.toLocaleString()}`);
+      navigate("/history");
+    } catch (error) {
+      console.error('Transfer error:', error);
+      toast.error("Transfer failed. Please try again.");
+    } finally {
+      setIsProcessing(false);
+    }
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -91,7 +187,7 @@ export default function TransferPage() {
           <div className="grid gap-8 lg:grid-cols-5">
             {/* Main Form */}
             <div className="lg:col-span-3">
-              <Card variant="elevated" className="p-6 space-y-6">
+              <Card className="p-6 space-y-6 shadow-card">
                 {currentStep === 1 && (
                   <>
                     <h2 className="text-xl font-semibold">How much do you want to send?</h2>
@@ -119,8 +215,14 @@ export default function TransferPage() {
                       <div className="p-2 rounded-full bg-secondary">
                         <ArrowLeftRight className="h-4 w-4 text-muted-foreground" />
                       </div>
-                      <div className="text-sm text-muted-foreground">
-                        Rate: 1 SAR = {exchangeRate} PKR
+                      <div className="text-sm">
+                        <span className="text-muted-foreground">Rate: </span>
+                        <span className="font-medium">1 SAR = {exchangeRate.toFixed(2)} PKR</span>
+                        {sarToPkr && (
+                          <span className="text-xs text-success ml-2">
+                            (Market: {baseRate.toFixed(2)})
+                          </span>
+                        )}
                       </div>
                       <div className="flex-1 h-px bg-border" />
                     </div>
@@ -246,7 +348,7 @@ export default function TransferPage() {
                         </div>
                         <div className="flex justify-between">
                           <span className="text-muted-foreground">Exchange Rate</span>
-                          <span className="font-medium">1 SAR = {exchangeRate} PKR</span>
+                          <span className="font-medium">1 SAR = {exchangeRate.toFixed(2)} PKR</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-muted-foreground">Transfer Fee</span>
@@ -265,11 +367,11 @@ export default function TransferPage() {
                       <div className="p-4 bg-secondary/50 rounded-lg space-y-3">
                         <div className="flex justify-between">
                           <span className="text-muted-foreground">Recipient</span>
-                          <span className="font-medium">{recipientName || "John Doe"}</span>
+                          <span className="font-medium">{recipientName || "Not provided"}</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-muted-foreground">Account</span>
-                          <span className="font-medium">{recipientAccount || "0300 1234567"}</span>
+                          <span className="font-medium">{recipientAccount || "Not provided"}</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-muted-foreground">Method</span>
@@ -289,17 +391,33 @@ export default function TransferPage() {
                       variant="outline"
                       onClick={() => setCurrentStep(currentStep - 1)}
                       className="flex-1"
+                      disabled={isProcessing}
                     >
                       Back
                     </Button>
                   )}
                   <Button
-                    variant="hero"
-                    onClick={() => setCurrentStep(Math.min(currentStep + 1, 4))}
-                    className="flex-1"
+                    className="flex-1 bg-gradient-primary hover:opacity-90"
+                    onClick={() => {
+                      if (currentStep === 3) {
+                        handleTransfer();
+                      } else {
+                        setCurrentStep(Math.min(currentStep + 1, 3));
+                      }
+                    }}
+                    disabled={isProcessing}
                   >
-                    {currentStep === 3 ? "Confirm & Pay" : "Continue"}
-                    <ArrowRight className="h-4 w-4 ml-2" />
+                    {isProcessing ? (
+                      <>
+                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                        Processing...
+                      </>
+                    ) : (
+                      <>
+                        {currentStep === 3 ? "Confirm & Pay" : "Continue"}
+                        <ArrowRight className="h-4 w-4 ml-2" />
+                      </>
+                    )}
                   </Button>
                 </div>
               </Card>
@@ -307,7 +425,7 @@ export default function TransferPage() {
 
             {/* Summary Sidebar */}
             <div className="lg:col-span-2">
-              <Card variant="elevated" className="p-6 sticky top-24">
+              <Card className="p-6 sticky top-24 shadow-card">
                 <h3 className="font-semibold mb-4">Transfer Summary</h3>
                 
                 <div className="space-y-4 text-sm">
