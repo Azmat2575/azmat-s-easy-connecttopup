@@ -16,6 +16,11 @@ import SavingsPage from "./pages/SavingsPage";
 import EarnPage from "./pages/EarnPage";
 import GiftCardsPage from "./pages/GiftCardsPage";
 import RequestTopupPage from "./pages/RequestTopupPage";
+import QRPaymentsPage from "./pages/QRPaymentsPage";
+import InsurancePage from "./pages/InsurancePage";
+import DonationsPage from "./pages/DonationsPage";
+import TicketsPage from "./pages/TicketsPage";
+import EducationFeesPage from "./pages/EducationFeesPage";
 import NotFound from "./pages/NotFound";
 import AdminLayout from "./pages/admin/AdminLayout";
 import ResellerLayout from "./pages/reseller/ResellerLayout";
@@ -64,6 +69,11 @@ const AppRoutes = () => {
       <Route path="/earn" element={<EarnPage />} />
       <Route path="/gift-cards" element={<GiftCardsPage />} />
       <Route path="/request" element={<RequestTopupPage />} />
+      <Route path="/qr-pay" element={<QRPaymentsPage />} />
+      <Route path="/insurance" element={<InsurancePage />} />
+      <Route path="/donations" element={<DonationsPage />} />
+      <Route path="/tickets" element={<TicketsPage />} />
+      <Route path="/education" element={<EducationFeesPage />} />
       <Route 
         path="/history" 
         element={
