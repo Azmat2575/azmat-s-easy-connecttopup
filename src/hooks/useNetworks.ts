@@ -1,6 +1,16 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 
+export interface Network {
+  id: string;
+  code: string;
+  name: string;
+  logo_url: string | null;
+  is_active: boolean;
+  profit_percentage: number | null;
+  country_id: string | null;
+}
+
 export const useNetworks = () => {
   return useQuery({
     queryKey: ['networks'],
@@ -12,7 +22,7 @@ export const useNetworks = () => {
         .order('name');
       
       if (error) throw error;
-      return data;
+      return data as Network[];
     }
   });
 };
