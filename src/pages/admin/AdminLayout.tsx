@@ -11,6 +11,9 @@ import AdminNetworks from './AdminNetworks';
 import AdminExchangeRates from './AdminExchangeRates';
 import AdminAnalytics from './AdminAnalytics';
 import AdminPackages from './AdminPackages';
+import AdminBills from './AdminBills';
+import AdminLoans from './AdminLoans';
+import AdminKYC from './AdminKYC';
 
 const AdminLayout = () => {
   const { user, isAdmin, loading } = useAuth();
@@ -51,6 +54,9 @@ const AdminLayout = () => {
           <Route path="networks" element={<AdminNetworks />} />
           <Route path="exchange-rates" element={<AdminExchangeRates />} />
           <Route path="analytics" element={<AdminAnalytics />} />
+          <Route path="bills" element={<AdminBills />} />
+          <Route path="loans" element={<AdminLoans />} />
+          <Route path="kyc" element={<AdminKYC />} />
         </Routes>
       </main>
     </div>

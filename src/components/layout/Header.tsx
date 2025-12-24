@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { 
   Menu, 
@@ -9,19 +9,35 @@ import {
   History, 
   User, 
   ChevronDown,
-  Wallet
+  Wallet,
+  Receipt,
+  Landmark,
+  PiggyBank,
+  Gift
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/contexts/AuthContext";
 
 const navLinks = [
-  { href: "/recharge", label: "Mobile Recharge", icon: Smartphone },
-  { href: "/transfer", label: "Money Transfer", icon: Send },
-  { href: "/history", label: "Transaction History", icon: History },
+  { href: "/recharge", label: "Recharge", icon: Smartphone },
+  { href: "/transfer", label: "Transfer", icon: Send },
+  { href: "/bills", label: "Bills", icon: Receipt },
+  { href: "/loans", label: "Loans", icon: Landmark },
+  { href: "/savings", label: "Savings", icon: PiggyBank },
+  { href: "/earn", label: "Earn", icon: Gift },
 ];
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const { user, signOut } = useAuth();
+
+  const handleSignOut = async () => {
+    await signOut();
+    navigate('/');
+    setIsMenuOpen(false);
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
@@ -42,7 +58,7 @@ export function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden lg:flex items-center gap-1">
           {navLinks.map((link) => {
             const Icon = link.icon;
             const isActive = location.pathname === link.href;
@@ -51,7 +67,7 @@ export function Header() {
                 key={link.href}
                 to={link.href}
                 className={cn(
-                  "flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors",
+                  "flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors",
                   isActive
                     ? "bg-primary/10 text-primary"
                     : "text-muted-foreground hover:text-foreground hover:bg-accent"
@@ -66,19 +82,37 @@ export function Header() {
 
         {/* Desktop Actions */}
         <div className="hidden md:flex items-center gap-3">
-          <Button variant="outline" size="sm">
-            <User className="h-4 w-4 mr-2" />
-            Login
-          </Button>
-          <Button variant="hero" size="sm">
-            Get Started
-          </Button>
+          {user ? (
+            <>
+              <Button variant="outline" size="sm" asChild>
+                <Link to="/dashboard">
+                  <Wallet className="h-4 w-4 mr-2" />
+                  Dashboard
+                </Link>
+              </Button>
+              <Button variant="ghost" size="sm" onClick={handleSignOut}>
+                Logout
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button variant="outline" size="sm" asChild>
+                <Link to="/auth">
+                  <User className="h-4 w-4 mr-2" />
+                  Login
+                </Link>
+              </Button>
+              <Button variant="hero" size="sm" asChild>
+                <Link to="/auth">Get Started</Link>
+              </Button>
+            </>
+          )}
         </div>
 
         {/* Mobile Menu Button */}
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="md:hidden p-2 rounded-lg hover:bg-accent transition-colors"
+          className="lg:hidden p-2 rounded-lg hover:bg-accent transition-colors"
         >
           {isMenuOpen ? (
             <X className="h-6 w-6" />
@@ -90,7 +124,7 @@ export function Header() {
 
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="md:hidden border-t bg-card animate-slide-up">
+        <div className="lg:hidden border-t bg-card animate-slide-up">
           <nav className="container py-4 space-y-2">
             {navLinks.map((link) => {
               const Icon = link.icon;
@@ -113,13 +147,31 @@ export function Header() {
               );
             })}
             <div className="pt-4 space-y-2">
-              <Button variant="outline" className="w-full justify-center">
-                <User className="h-4 w-4 mr-2" />
-                Login
-              </Button>
-              <Button variant="hero" className="w-full justify-center">
-                Get Started
-              </Button>
+              {user ? (
+                <>
+                  <Button variant="outline" className="w-full justify-center" asChild>
+                    <Link to="/dashboard" onClick={() => setIsMenuOpen(false)}>
+                      <Wallet className="h-4 w-4 mr-2" />
+                      Dashboard
+                    </Link>
+                  </Button>
+                  <Button variant="ghost" className="w-full justify-center" onClick={handleSignOut}>
+                    Logout
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button variant="outline" className="w-full justify-center" asChild>
+                    <Link to="/auth" onClick={() => setIsMenuOpen(false)}>
+                      <User className="h-4 w-4 mr-2" />
+                      Login
+                    </Link>
+                  </Button>
+                  <Button variant="hero" className="w-full justify-center" asChild>
+                    <Link to="/auth" onClick={() => setIsMenuOpen(false)}>Get Started</Link>
+                  </Button>
+                </>
+              )}
             </div>
           </nav>
         </div>
